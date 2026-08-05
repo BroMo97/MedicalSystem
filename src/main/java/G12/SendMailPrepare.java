@@ -24,11 +24,9 @@ public class SendMailPrepare {
 
         props.put("mail.smtp.starttls.enable", "true");
         props.put("mail.smtp.ssl.trust", host);
-        // GMail user name (just the part before "@gmail.com")
-        String from = "e.health069";
+        String from = System.getenv("MAIL_USERNAME");
         props.put("mail.smtp.user", from);
-        // GMail password
-        String pass = "FraUas_069";
+        String pass = System.getenv("MAIL_PASSWORD");
         props.put("mail.smtp.password", pass);
         props.put("mail.smtp.port", "587");
         props.put("mail.smtp.auth", "true");
