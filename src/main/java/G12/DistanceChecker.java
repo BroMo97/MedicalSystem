@@ -34,9 +34,10 @@ public class DistanceChecker {
          street = street.replace(",", "");
          city = city.replace(" ","+");
          city = city.replace(",", "");
+         String apiKey = System.getenv("GEOAPIFY_API_KEY");
          String GEOAPIFY_URL = "https://api.geoapify.com/v1/geocode/search" +
-                 "?text=street=" + street + "&postcode=" + zipcode + "&city=" + city + "&country=Germany" +
-                 "&apiKey=2ee7dbb7c6834d15b5ad0f4537494a48";
+         "?text=street=" + street + "&postcode=" + zipcode + "&city=" + city + "&country=Germany" +
+         "&apiKey=" + apiKey;
 
          HttpClient client = HttpClient.newHttpClient();
          HttpRequest request = HttpRequest.newBuilder()
