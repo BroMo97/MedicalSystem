@@ -18,9 +18,9 @@ public class DBconnection {
      * The constructor creates the connections to the database by using the credentials for the database.
      */
     DBconnection(){
-        String url = "jdbc:mysql://194.233.164.148:3306/e_health";
-        String user = "Admin";
-        String password = "Fra_uas2022";
+        String url = System.getenv("DB_URL");
+        String user = System.getenv("DB_USER");
+        String password = System.getenv("DB_PASSWORD");
 
         try {
             con = DriverManager.getConnection(url, user, password);
